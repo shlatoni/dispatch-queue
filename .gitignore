@@ -1,0 +1,17 @@
+.idea/
+.gradle/
+.kotlin/
+build/
+local.properties
+*.jar
+*.class
+*.db*
+*.keystore
+*.jks
+node_modules/
+.env*
+.DS_Store
+
+# Java compilation output
+target/
+out/
