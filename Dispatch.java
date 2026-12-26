@@ -37,7 +37,7 @@ public class Dispatch {
     Job add(int priority, String task) {
         validate(priority);
         if (task == null || task.isBlank()) throw new IllegalArgumentException("Missing task");
-        Job job = new Job(++sequence, priority, task.trim());
+        Job job = new Job(++sequence, priority, task.strip());
         change(null, job);
         return job;
     }
@@ -45,6 +45,7 @@ public class Dispatch {
     void priority(int id, int value) {
         validate(value);
         Job old = lookup(id);
+        if (old.priority() == value) return;
         change(old, new Job(id, value, old.task()));
     }
 

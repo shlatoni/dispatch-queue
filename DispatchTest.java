@@ -58,6 +58,14 @@ public class DispatchTest {
         check(fresh.list().isEmpty(), "undo add removes job");
         var later = fresh.add(2, "Later");
         check(later.id() > added.id(), "undo does not reuse identifiers");
+        fresh.priority(later.id(), later.priority());
+        check(fresh.list().equals(List.of(later)), "same-priority request preserves queue");
+        fresh.undo();
+        check(fresh.list().isEmpty(), "same-priority request does not consume undo history");
+        var unicode = fresh.add(1, "\u2003Inspection\u2003");
+        check(unicode.task().equals("Inspection"), "Unicode whitespace is stripped");
+        fresh.undo();
+        check(fresh.list().isEmpty(), "undo restores state after Unicode task");
 
         InputStream previousInput = System.in;
         PrintStream previousOutput = System.out;
